@@ -94,10 +94,24 @@ export default function WritingIndexPage() {
                     <span className="font-mono text-xs text-[var(--mute)]">
                       {article.publishedAt}
                     </span>
-                    <span className="text-xs text-[var(--mute)]">✦</span>
-                    <span className="font-mono text-xs text-[var(--mute)]">
-                      ⏱ {article.duration} ({Math.round(article.durationSeconds / 60)} min deep dive)
-                    </span>
+                    {article.duration ? (
+                      <>
+                        <span className="text-xs text-[var(--mute)]">✦</span>
+                        <span className="font-mono text-xs text-[var(--mute)]">
+                          ⏱ {article.duration}
+                          {article.durationSeconds
+                            ? ` (${Math.round(article.durationSeconds / 60)} min deep dive)`
+                            : ""}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-xs text-[var(--mute)]">✦</span>
+                        <span className="font-mono text-xs text-[var(--mute)]">
+                          📑 {article.chapters?.length || 0} Chapters
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   <h2 className="font-sans text-2xl sm:text-3xl font-extrabold text-[var(--ink)] leading-snug">

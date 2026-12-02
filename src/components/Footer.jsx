@@ -131,6 +131,10 @@ export default function Footer() {
               Home
             </Link>
             <span>•</span>
+            <Link href="/videos" className="hover:underline">
+              Videos
+            </Link>
+            <span>•</span>
             <Link href="/writing" className="hover:underline">
               Writing
             </Link>

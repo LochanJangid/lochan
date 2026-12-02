@@ -1,10 +1,13 @@
+import { writingArticles } from "../../content/writing";
+
 export default function sitemap() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lochan.vercel.app";
 
   const routes = [
     "",
+    "/videos",
     "/writing",
-    "/writing/rag-zero-to-hero",
+    ...writingArticles.map((article) => `/writing/${article.slug}`),
     "/work/see-house",
     "/work/mnist",
     "/work/bank-marketing",
