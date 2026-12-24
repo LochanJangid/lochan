@@ -6,7 +6,7 @@ import { SITE_URL } from "../lib/siteConfig";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   verification: {
-    google: "LNqL4J9FnqznNvyiS8GLxxdd6t5axBKdoBA1_vHTfbs",
+    google: "LcP-s0Y7CQ-A6U24b_OM7MZKGDlBp6P36Ie0BhjKijs",
   },
   title: "Lochan Jangid — First-Principles ML & Deep Learning",
   description:
