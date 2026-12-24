@@ -358,13 +358,31 @@ export const ACHIEVEMENTS = [
   },
 ];
 
-function computeCredentialId(chaptersDone, examsDone, bestExamScore, score) {
-  const year = new Date().getFullYear();
-  const seed =
-    ((chaptersDone * 31 + examsDone * 97 + bestExamScore * 13 + score * 7) %
-      9000) +
-    1000;
-  return `LJ-MLDL-${year}-${seed}`;
+function hashUidToCode(uid) {
+  // Deterministic 32-bit FNV-1a hash folded into 6 uppercase alphanumeric chars
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < uid.length; i += 1) {
+    const ch = uid.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + i;
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  const combined = ((h1 >>> 0) ^ (h2 >>> 0)) >>> 0;
+  return combined.toString(36).toUpperCase().padStart(6, "0").slice(-6);
+}
+
+function computeCredentialId(authUser) {
+  if (!authUser?.uid) return "";
+  const createdYear = authUser.metadata?.creationTime
+    ? new Date(authUser.metadata.creationTime).getUTCFullYear()
+    : NaN;
+  const year =
+    Number.isFinite(createdYear) && createdYear >= 2024
+      ? createdYear
+      : new Date().getUTCFullYear();
+  return `LJ-MLDL-${year}-${hashUidToCode(authUser.uid)}`;
 }
 
 export function computeLevelState(progress, authUser = null) {
@@ -521,12 +539,7 @@ export function computeLevelState(progress, authUser = null) {
     nextBadge,
     endorsements,
     hasProfileIdentity,
-    credentialId: computeCredentialId(
-      chaptersDone,
-      examsDone,
-      bestExamScore,
-      masteryScore
-    ),
+    credentialId: computeCredentialId(authUser),
   };
 }
 
@@ -543,7 +556,7 @@ export function buildShareText(state, displayName) {
     `• Tests Completed: ${state.examsDone}/${state.totalExams}${
       state.examsDone > 0 ? ` (Best: ${state.bestExamScore}%)` : ""
     }`,
-    `• Record ID: ${state.credentialId}`,
+    ...(state.credentialId ? [`• Record ID: ${state.credentialId}`] : []),
     "",
     "Built from the math up — derivations, from-scratch Python & PyTorch, and real debugging.",
     SITE_URL,
@@ -700,6 +713,7 @@ export function buildVerifyUrl({
   socialLinks,
 }) {
   const base = origin || SITE_URL;
+  if (!state?.credentialId) return `${base}/verify`;
   const token = encodeShareProfile({
     state,
     displayName,

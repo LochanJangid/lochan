@@ -340,17 +340,19 @@ function ProfileBoard({
 
               {/* About / Metadata list */}
               <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-500">Record ID</span>
-                  <button
-                    type="button"
-                    onClick={() => onCopyId(credentialId)}
-                    className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800 transition hover:bg-slate-200"
-                    title="Copy Record ID"
-                  >
-                    {idCopied ? "Copied ✓" : credentialId}
-                  </button>
-                </div>
+                {credentialId && (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-500">Record ID</span>
+                    <button
+                      type="button"
+                      onClick={() => onCopyId(credentialId)}
+                      className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800 transition hover:bg-slate-200"
+                      title="Copy Record ID"
+                    >
+                      {idCopied ? "Copied ✓" : credentialId}
+                    </button>
+                  </div>
+                )}
 
                 {!isPublic && verifiedEmail && (
                   <div className="flex items-center justify-between gap-2">

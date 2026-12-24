@@ -481,13 +481,18 @@ async function renderCertificateCanvas(state, learnerName, issuedDate, learnerPh
   ctx.lineTo(318, 540);
   ctx.stroke();
 
-  // Bottom verification URL and unique certificate ID
+  // Bottom verification URL and unique certificate ID (signed-out users see preview label)
   ctx.fillStyle = "#78716c";
   ctx.font = "500 11px ui-monospace, SFMono-Regular, monospace";
-  ctx.fillText(`Certificate ID: ${state.credentialId}`, 82, 578);
-
-  ctx.textAlign = "right";
-  ctx.fillText(`Verify: ${SITE_HOST}/verify/${state.credentialId}`, 846, 578);
+  if (state.credentialId) {
+    ctx.fillText(`Certificate ID: ${state.credentialId}`, 82, 578);
+    ctx.textAlign = "right";
+    ctx.fillText(`Verify: ${SITE_HOST}/verify/${state.credentialId}`, 846, 578);
+  } else {
+    ctx.fillText("Preview — Sign in with Google to issue ID", 82, 578);
+    ctx.textAlign = "right";
+    ctx.fillText(`Verify: ${SITE_HOST}/verify`, 846, 578);
+  }
   ctx.textAlign = "left";
 
   return canvas;
@@ -634,6 +639,7 @@ export default function LevelWidget() {
   ]);
 
   const verifyPath = useMemo(() => {
+    if (!state.credentialId) return "/verify";
     const token = encodeShareProfile({
       state,
       displayName: displayName === "Your Name" ? "Scholar" : displayName,
@@ -661,7 +667,9 @@ export default function LevelWidget() {
   const linkedInAddCertUrl = useMemo(() => {
     const targetUrl =
       publicShareUrl ||
-      `${SITE_URL}/verify/${encodeURIComponent(state.credentialId)}`;
+      (state.credentialId
+        ? `${SITE_URL}/verify/${encodeURIComponent(state.credentialId)}`
+        : `${SITE_URL}/verify`);
     return buildLinkedInAddCertUrl({
       state,
       verifyUrl: targetUrl,
@@ -1095,20 +1103,35 @@ export default function LevelWidget() {
                     <div className="h-10 w-52 border-b border-[#b8b0a1]" aria-hidden="true" />
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-stone-500">
-                      <Link
-                        href={verifyPath}
-                        onClick={() => setOpen(false)}
-                        className="underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-700"
-                      >
-                        Certificate ID: {state.credentialId}
-                      </Link>
-                      <Link
-                        href={verifyPath}
-                        onClick={() => setOpen(false)}
-                        className="underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-700"
-                      >
-                        Verify: {SITE_HOST}/verify/{state.credentialId} ↗
-                      </Link>
+                      {state.credentialId ? (
+                        <>
+                          <Link
+                            href={verifyPath}
+                            onClick={() => setOpen(false)}
+                            className="underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-700"
+                          >
+                            Certificate ID: {state.credentialId}
+                          </Link>
+                          <Link
+                            href={verifyPath}
+                            onClick={() => setOpen(false)}
+                            className="underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-700"
+                          >
+                            Verify: {SITE_HOST}/verify/{state.credentialId} ↗
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <span>Preview — Sign in with Google to issue ID</span>
+                          <Link
+                            href="/verify"
+                            onClick={() => setOpen(false)}
+                            className="underline decoration-stone-300 underline-offset-4 transition hover:text-stone-900 hover:decoration-stone-700"
+                          >
+                            Verify: {SITE_HOST}/verify ↗
+                          </Link>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
