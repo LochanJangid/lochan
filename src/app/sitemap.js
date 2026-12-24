@@ -1,39 +1,30 @@
-import { writingArticles } from "../../content/writing";
+import { getPlaylists } from "../lib/playlists";
+import { SITE_URL } from "../lib/siteConfig";
 
 export default function sitemap() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lochan.vercel.app";
+  const playlists = getPlaylists();
 
   const routes = [
-    "",
-    "/videos",
-    "/writing",
-    ...writingArticles.map((article) => `/writing/${article.slug}`),
-    "/work/see-house",
-    "/work/mnist",
-    "/work/bank-marketing",
-    "/work/lochan-eda",
-    "/work/lochan-eda/docs",
-    "/work/lochan-eda/docs/getting-started",
-    "/work/lochan-eda/docs/automated-eda",
-    "/work/lochan-eda/docs/profiler",
-    "/work/lochan-eda/docs/numerical",
-    "/work/lochan-eda/docs/categorical",
-    "/work/lochan-eda/docs/missing",
-    "/work/lochan-eda/docs/preprocessing",
-    "/work/lochan-eda/docs/train-test",
-    "/work/lochan-eda/docs/reports",
-    "/work/lochan-eda/docs/api",
-    "/work/medical-ai",
-    "/work/sanjeevni-clinic",
-    "/work/weblens-ai",
-    "/work/nanocalc-gpt",
-    "/work/zero-sql",
+    { path: "", changeFrequency: "weekly", priority: 1.0 },
+    ...playlists.map((pl) => ({
+      path: `/playlists/${pl.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    })),
+    { path: "/lab", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/concept-check", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/discussions", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/recruiters", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/profile", changeFrequency: "monthly", priority: 0.6 },
+    { path: "/verify", changeFrequency: "monthly", priority: 0.6 },
+    { path: "/terms", changeFrequency: "yearly", priority: 0.4 },
   ];
 
+  const now = new Date();
   return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/writing") ? 0.9 : 0.8,
+    url: `${SITE_URL}${route.path}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

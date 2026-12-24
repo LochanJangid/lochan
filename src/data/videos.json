@@ -1,0 +1,228 @@
+[
+  {
+    "slug": "classification-neural-network-from-scratch",
+    "youtubeId": "wRuelk58hdU",
+    "title": "Build a Classification Neural Network From Scratch | Manual Backpropagation, MNIST, MLP & PyTorch",
+    "publishedAt": "2026-12-21",
+    "publishedLabel": "Dec 21, 2026",
+    "duration": "2:18:03",
+    "durationSeconds": 8283,
+    "isNew": true,
+    "thumbnailKey": "classification_nn",
+    "summary": "Build a multi-class MNIST classifier using only PyTorch tensors—covering Softmax, log-likelihood, manual backpropagation, weight visualization, and a multi-layer perceptron (MLP) with ReLU.",
+    "prerequisites": "Basic Python, basic derivatives",
+    "companionShort": {
+      "title": "80s clip: Why log-likelihood instead of likelihood?",
+      "url": "https://www.youtube.com/shorts/oYDZvkcFQik"
+    },
+    "tags": ["Neural Networks", "Backpropagation", "MNIST", "MLP", "PyTorch"],
+    "whatYouWillBuild": [
+      "A linear MNIST classifier, using only PyTorch tensors",
+      "Softmax and log likelihood, from first principles",
+      "A complete backward pass manually to see how gradients flow backward",
+      "Training optimizations as problems appear",
+      "Visualizations of what the model learned",
+      "A multi-layer perceptron with ReLU"
+    ],
+    "notebookUrl": "https://colab.research.google.com/drive/1VbPhMZYo_4kHUxst-mWatAAkOy9Yv2wI?usp=sharing",
+    "notebooks": [
+      {
+        "label": "Structured Colab notebook",
+        "url": "https://colab.research.google.com/drive/1VbPhMZYo_4kHUxst-mWatAAkOy9Yv2wI?usp=sharing"
+      },
+      {
+        "label": "Raw Colab notebook",
+        "url": "https://colab.research.google.com/drive/1mP68H2WVswjHUWWcX5tZTjTcQjijFUXw?usp=sharing"
+      }
+    ],
+    "references": [
+      {
+        "label": "MNIST dataset torchvision (docs)",
+        "url": "https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.MNIST.html?highlight=mnist#torchvision.datasets.MNIST"
+      },
+      {
+        "label": "What is an artificial neural network (article)",
+        "url": "https://mriquestions.com/what-is-a-neural-network.html"
+      },
+      {
+        "label": "torch.autograd (docs)",
+        "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "EX1",
+        "title": "Push MNIST Test Accuracy to 98%+",
+        "prompt": "The model in this lecture reaches about 91-92% accuracy, but MNIST can be pushed to 98-99%. Change things, experiment and reach at least 98% accuracy on the test set."
+      }
+    ],
+    "chapters": [
+      { "time": "00:00", "seconds": 0, "title": "Intro: PyTorch & MNIST dataset overview" },
+      { "time": "02:10", "seconds": 130, "title": "Loading MNIST with TorchVision" },
+      { "time": "06:09", "seconds": 369, "title": "Why PyTorch tensors (vs. lists & NumPy)" },
+      { "time": "08:30", "seconds": 510, "title": "Visualizing MNIST digits with Matplotlib" },
+      { "time": "10:25", "seconds": 625, "title": "How artificial neural networks work (weights, bias, activation)" },
+      { "time": "16:04", "seconds": 964, "title": "Initializing random weights & biases" },
+      { "time": "18:15", "seconds": 1095, "title": "Matrix multiplication & reshaping tensors with .view()" },
+      { "time": "23:35", "seconds": 1415, "title": "Adding bias with broadcasting" },
+      { "time": "25:00", "seconds": 1500, "title": "Softmax: turning raw scores into probabilities" },
+      { "time": "28:15", "seconds": 1695, "title": "Normalizing inputs & stabilizing Softmax" },
+      { "time": "39:46", "seconds": 2386, "title": "Likelihood & why we use log likelihood" },
+      { "time": "46:24", "seconds": 2784, "title": "Derivatives, gradients & the chain rule" },
+      { "time": "49:06", "seconds": 2946, "title": "Manual backpropagation (dprobs, dscores, dhx, dW, db)" },
+      { "time": "1:13:34", "seconds": 4414, "title": "Learning rate & updating parameters" },
+      { "time": "1:16:33", "seconds": 4593, "title": "Running the manual training loop" },
+      { "time": "1:20:28", "seconds": 4828, "title": "Switching to PyTorch Autograd (requires_grad & .backward())" },
+      { "time": "1:27:06", "seconds": 5226, "title": "Checking GPU/CUDA availability" },
+      { "time": "1:30:10", "seconds": 5410, "title": "Negative log likelihood (NLL) loss" },
+      { "time": "1:31:45", "seconds": 5505, "title": "Mini-batch training & tracking loss" },
+      { "time": "1:45:46", "seconds": 6346, "title": "Visualizing learned weights" },
+      { "time": "1:49:32", "seconds": 6572, "title": "Checking train vs. test accuracy & overfitting" },
+      { "time": "1:54:34", "seconds": 6874, "title": "L2 regularization & weight initialization" },
+      { "time": "1:57:12", "seconds": 7032, "title": "Visualizing all 10 digit weights" },
+      { "time": "2:03:31", "seconds": 7411, "title": "Building a multi-layer perceptron (MLP) with ReLU" },
+      { "time": "2:14:21", "seconds": 8061, "title": "Evaluating MLP accuracy & Outro" }
+    ]
+  },
+  {
+    "slug": "linear-regression-gradient-descent",
+    "youtubeId": "D8Exwj1_yEQ",
+    "title": "Build a Neural Network From Scratch | Linear Regression & Gradient Descent in PyTorch",
+    "publishedAt": "2026-12-01",
+    "publishedLabel": "Dec 1, 2026",
+    "duration": "1:05:23",
+    "durationSeconds": 3923,
+    "isNew": false,
+    "thumbnailKey": "lr_n_gd",
+    "summary": "Learn linear regression and gradient descent from scratch—starting from 4x = 12 and building up to a house-price model trained with PyTorch tensors, matrix multiplication, and autograd.",
+    "prerequisites": "Basic Python",
+    "tags": ["Linear Regression", "Gradient Descent", "PyTorch", "From Scratch"],
+    "notebookUrl": "https://colab.research.google.com/drive/1vn_ZsqwSp16cI8O7gVltU5sJNSJrXNRW?usp=sharing",
+    "notebooks": [
+      {
+        "label": "Google Colab notebook",
+        "url": "https://colab.research.google.com/drive/1vn_ZsqwSp16cI8O7gVltU5sJNSJrXNRW?usp=sharing"
+      }
+    ],
+    "references": [
+      {
+        "label": "Written tutorial with all the code (DEV)",
+        "url": "https://dev.to/lochanjangid/lecture-on-linear-regression-gradient-descent-from-scratch-by-lochan-jangid-fb5"
+      },
+      {
+        "label": "Short explanation, no code (Medium)",
+        "url": "https://medium.com/@lochanjangidcoder/lecture-on-linear-regression-gradient-descent-from-scratch-by-lochan-jangid-f0d5ba9115f8"
+      },
+      {
+        "label": "Derivative (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Derivative"
+      },
+      {
+        "label": "Gradient descent (Google Developers ML)",
+        "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+      },
+      {
+        "label": "PyTorch documentation",
+        "url": "https://docs.pytorch.org/docs/2.15/index.html"
+      },
+      {
+        "label": "PyTorch Autograd Tutorial",
+        "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+      },
+      {
+        "label": "Matrix Multiplication (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Matrix_multiplication"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "EX1",
+        "title": "Reusable OOP LinearRegression Class",
+        "prompt": "Turn what we built into a reusable Python class with OOP. Create a LinearRegression class with a train(X, y) method that runs gradient descent and a predict(X) method that returns predictions for new data. Use the matrix form (X @ w) and standardize features inside the class."
+      },
+      {
+        "id": "EX2",
+        "title": "Learning Rate Sweep & Divergence Threshold",
+        "prompt": "Try learning rates from 0.001 to 1.0 on the scaled data and plot the loss for each one. Where does it start to explode?"
+      }
+    ],
+    "chapters": [
+      { "time": "00:00", "seconds": 0, "title": "Introduction" },
+      { "time": "00:16", "seconds": 16, "title": "Core idea of gradient descent (solving 4x = 12)" },
+      { "time": "03:14", "seconds": 194, "title": "Derivatives and slope intuition" },
+      { "time": "07:38", "seconds": 458, "title": "Use squared error" },
+      { "time": "09:11", "seconds": 551, "title": "Chain rule and updating x" },
+      { "time": "14:07", "seconds": 847, "title": "Gradient descent loop and learning rate" },
+      { "time": "16:12", "seconds": 972, "title": "House price dataset & PyTorch tensors" },
+      { "time": "20:00", "seconds": 1200, "title": "Linear equation & hypothesis function (hx = wx + b)" },
+      { "time": "24:18", "seconds": 1458, "title": "Mean squared error (MSE) loss function" },
+      { "time": "26:03", "seconds": 1563, "title": "Deriving partial derivatives by hand" },
+      { "time": "31:11", "seconds": 1871, "title": "Training & testing the 1-feature model" },
+      { "time": "34:40", "seconds": 2080, "title": "Multi-feature linear regression (adding bedrooms)" },
+      { "time": "39:13", "seconds": 2353, "title": "Why unscaled features fail & z-score standardization" },
+      { "time": "45:41", "seconds": 2741, "title": "Connection to neural networks" },
+      { "time": "46:03", "seconds": 2763, "title": "Matrix multiplication (X @ w) in PyTorch" },
+      { "time": "53:09", "seconds": 3189, "title": "Backpropagation and autograd (loss.backward)" },
+      { "time": "58:10", "seconds": 3490, "title": "Plotting the loss curve & final predictions" },
+      { "time": "1:01:56", "seconds": 3716, "title": "Summary & visual recap" }
+    ]
+  },
+  {
+    "slug": "rag-zero-to-hero",
+    "youtubeId": "aenpTk8blIs",
+    "title": "RAG: Zero to Hero | From Naive RAG to Advanced RAG",
+    "publishedAt": "2026-11-04",
+    "publishedLabel": "Nov 4, 2026",
+    "duration": "1:19:21",
+    "durationSeconds": 4761,
+    "isNew": false,
+    "thumbnailKey": "rag",
+    "summary": "Build Retrieval-Augmented Generation (RAG) from scratch with Python, Scikit-learn, FAISS, and Groq—progressing from Naive RAG to Advanced RAG and Modular RAG.",
+    "tags": ["RAG", "Python", "FAISS", "Generative AI", "LLM"],
+    "notebookUrl": "https://colab.research.google.com/drive/1mnmYSLZqQSMRXXdvdJdZJnml7_PHgJrC?usp=sharing",
+    "notebooks": [
+      {
+        "label": "Colab notebooks",
+        "url": "https://colab.research.google.com/drive/1mnmYSLZqQSMRXXdvdJdZJnml7_PHgJrC?usp=sharing"
+      }
+    ],
+    "references": [
+      {
+        "label": "Original RAG paper (Lewis et al., 2020)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "label": "RAG survey (Gao et al., 2023)",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "Scikit-learn TF-IDF",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html"
+      },
+      {
+        "label": "Groq Cloud API",
+        "url": "https://console.groq.com/"
+      }
+    ],
+    "chapters": [
+      { "time": "00:00", "seconds": 0, "title": "Introduction: Overcoming LLM Hallucinations with RAG" },
+      { "time": "02:07", "seconds": 127, "title": "RAG System Architecture: Naive vs. Advanced vs. Modular" },
+      { "time": "02:45", "seconds": 165, "title": "Loading Raw Text Corpora & Preprocessing" },
+      { "time": "03:32", "seconds": 212, "title": "Text Chunking Strategies: Fixed-Window vs. Context Windows" },
+      { "time": "06:21", "seconds": 381, "title": "Sparse Retrieval: TF-IDF Vectorizer Implementation" },
+      { "time": "11:09", "seconds": 669, "title": "Vector Normalization & FAISS Indexing" },
+      { "time": "14:17", "seconds": 857, "title": "Query Vectorization & Top-K Retrieval" },
+      { "time": "18:11", "seconds": 1091, "title": "Prompt Engineering & LLM Context Augmentation" },
+      { "time": "23:42", "seconds": 1422, "title": "Chunk Optimization: Boundary Errors, Overlap & Word Truncation" },
+      { "time": "36:35", "seconds": 2195, "title": "Building the Naive RAG Pipeline" },
+      { "time": "39:58", "seconds": 2398, "title": "Advanced RAG: Query Rewriting & Expansion" },
+      { "time": "48:36", "seconds": 2916, "title": "Advanced RAG: Context Reranking & Noise Filtering" },
+      { "time": "55:51", "seconds": 3351, "title": "Benchmarking the Advanced RAG Pipeline" },
+      { "time": "58:14", "seconds": 3494, "title": "Modular RAG: Intent-Based Query Routing" },
+      { "time": "01:01:58", "seconds": 3718, "title": "Multi-Query Generation & Parallel Retrieval" },
+      { "time": "01:10:00", "seconds": 4200, "title": "Reciprocal Rank Fusion (RRF): Algorithm & Scoring" },
+      { "time": "01:14:05", "seconds": 4445, "title": "Integrating & Testing Modular RAG" },
+      { "time": "01:15:32", "seconds": 4532, "title": "Original RAG Paper vs. 2023 Survey: Design Tradeoffs" }
+    ]
+  }
+]

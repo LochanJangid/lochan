@@ -1,36 +1,70 @@
+import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 import HeroSection from "../components/HeroSection";
-import TickerStrip from "../components/TickerStrip";
-import StatsStrip from "../components/StatsStrip";
+import PlaylistsSection from "../components/PlaylistsSection";
 import VideosSection from "../components/VideosSection";
-import ProjectsShelf from "../components/ProjectsShelf";
-import StorySection from "../components/StorySection";
-
-export const metadata = {
-  title: "Lochan Jangid | Machine Learning Engineer & Educator",
-  description:
-    "Explore production machine learning systems, from-scratch RAG masterclass, deep transformer experiments, and interactive neural models by Lochan Jangid.",
-};
+import ContactSection from "../components/ContactSection";
+import { getProfile } from "../lib/profiles";
+import { getPlaylists } from "../lib/playlists";
+import { getVideos } from "../lib/videos";
 
 export default function HomePage() {
+  const profile = getProfile();
+  const playlists = getPlaylists();
+  const videos = getVideos();
+
   return (
-    <main id="main-content" className="flex flex-col">
-      {/* 2. Hero Section */}
-      <HeroSection />
+    <div className="min-h-screen bg-white text-slate-900">
+      <SiteHeader />
 
-      {/* 3. Ticker Strip */}
-      <TickerStrip />
+      <main>
+        <HeroSection profile={profile} />
+        <PlaylistsSection playlists={playlists} />
+        <div className="border-y border-slate-200 bg-slate-50/70">
+          <VideosSection videos={videos} youtube={profile.youtube} />
+        </div>
 
-      {/* 4. Stats Strip */}
-      <StatsStrip />
+        {/* Clean Lab CTA Band */}
+        <section
+          aria-label="Interactive Lab"
+          className="mx-auto max-w-6xl px-6 py-14"
+        >
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-slate-900 px-8 py-9 text-white sm:flex-row sm:items-center sm:px-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-rose-400">
+                Interactive Browser Lab
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-white">
+                Test all 7 lecture concepts hands-on before you code.
+              </h2>
+              <p className="mt-1 text-sm text-slate-300">
+                Gradient descent, feature scaling, Softmax overflow, log-likelihood, manual backprop, TF-IDF chunking, and RRF.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/lab"
+                className="btn-primary inline-flex shrink-0 items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+              >
+                <span>Open Lab</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/concept-check"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-600 bg-slate-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
+              >
+                <span>Take Test</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
 
-      {/* 5. Videos Section ("On the channel") */}
-      <VideosSection />
+        <ContactSection profile={profile} />
+      </main>
 
-      {/* 6. Projects Section ("Lab shelf") */}
-      <ProjectsShelf />
-
-      {/* 7. Story/About Section */}
-      <StorySection />
-    </main>
+      <SiteFooter profile={profile} />
+    </div>
   );
 }

@@ -1,0 +1,92 @@
+{
+  "name": "Lochan Jangid",
+  "shortName": "lochan.",
+  "role": "Machine Learning Engineer & Educator",
+  "location": "Jaipur, India",
+  "education": "B.Sc. Mathematics (University of Kota)",
+  "currentStatus": "AI/ML Educator & Content Creator (Independent · Remote)",
+  "experience": [
+    {
+      "role": "AI/ML Educator & Content Creator",
+      "company": "Lochan Jangid",
+      "employmentType": "Self-employed",
+      "period": "Nov 2026 - Present · 2 mos",
+      "location": "India · Remote",
+      "isCurrent": true,
+      "summary": "I teach AI and machine learning on YouTube, building each concept from scratch in code so learners understand how it works, not just how to call a library.",
+      "highlights": [
+        "Machine learning fundamentals and model building",
+        "Deep learning and neural networks with PyTorch",
+        "Python for AI/ML",
+        "Concept-first lectures with step-by-step implementation and clean, runnable code shared with every lecture",
+        "Beginner-friendly explanations without skipping the math"
+      ],
+      "skills": ["Machine Learning", "Deep Learning", "PyTorch", "Python"],
+      "link": {
+        "label": "YouTube Channel",
+        "url": "https://www.youtube.com/@lochanjangidcoder"
+      }
+    },
+    {
+      "role": "AI/ML Intern",
+      "company": "REGex Software Services",
+      "employmentType": "Internship",
+      "period": "Nov 2025 - Feb 2026 · 4 mos",
+      "location": "Jaipur, Rajasthan, India · On-site",
+      "isCurrent": false,
+      "summary": "From theory to working models: 3 months of hands-on Generative AI, ML & DL.",
+      "highlights": [
+        "Trained a tiny GPT-style transformer from scratch that does calculator-style arithmetic",
+        "Built an MNIST digit recognizer with a neural network, served through FastAPI",
+        "Shipped an end-to-end classification system on bank marketing data as a prediction service",
+        "Predicted California house values with a Random Forest, exposed through a FastAPI endpoint"
+      ],
+      "skills": ["Python", "PyTorch", "scikit-learn", "SQL", "FastAPI"],
+      "link": null
+    }
+  ],
+  "tagline": "Understand it. Build it. Ship it.",
+  "bio": "I learn by building ML and deep learning systems from scratch—with the math, the shapes, and the bugs left in—then teach them the way I wish they had been explained to me.",
+  "contact": {
+    "emailUser": "contactlochanjangid",
+    "emailDomain": "gmail.com",
+    "displayObfuscated": "contactlochanjangid@gmail.com"
+  },
+  "youtube": {
+    "handle": "@lochanjangidcoder",
+    "channelId": "UCGrWSahWPHDWpfgH48DYuUQ",
+    "url": "https://www.youtube.com/@lochanjangidcoder",
+    "subscribeUrl": "https://www.youtube.com/channel/UCGrWSahWPHDWpfgH48DYuUQ?sub_confirmation=1",
+    "totalDurationLabel": "4h 42m",
+    "lectureCount": 3
+  },
+  "github": {
+    "username": "LochanJangid",
+    "url": "https://github.com/LochanJangid",
+    "publicRepos": 33
+  },
+  "linkedin": {
+    "slug": "lochan-jangid",
+    "url": "https://www.linkedin.com/in/lochan-jangid/"
+  },
+  "writing": [
+    {
+      "platform": "DEV.to",
+      "title": "Linear Regression & Gradient Descent From Scratch (Full Code)",
+      "subtitle": "Complete written companion with derivations, standardization, and PyTorch code.",
+      "url": "https://dev.to/lochanjangid/lecture-on-linear-regression-gradient-descent-from-scratch-by-lochan-jangid-fb5"
+    },
+    {
+      "platform": "Medium",
+      "title": "Linear Regression & Gradient Descent — No Code, Just Intuition",
+      "subtitle": "Short plain-English explanation of how gradient descent actually moves toward a solution.",
+      "url": "https://medium.com/@lochanjangidcoder/lecture-on-linear-regression-gradient-descent-from-scratch-by-lochan-jangid-f0d5ba9115f8"
+    },
+    {
+      "platform": "YouTube Short",
+      "title": "Why Do We Use Log-Likelihood Instead of Likelihood?",
+      "subtitle": "80-second clip showing why multiplying 60,000 tiny probabilities vanishes without logs.",
+      "url": "https://www.youtube.com/shorts/oYDZvkcFQik"
+    }
+  ]
+}

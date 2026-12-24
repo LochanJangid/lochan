@@ -1,0 +1,391 @@
+{
+  "exams": [
+    {
+      "slug": "linear-regression-gradient-descent",
+      "shortLabel": "Lecture 01",
+      "title": "Linear Regression & Gradient Descent",
+      "playlistTitle": "ML & DL",
+      "youtubeId": "D8Exwj1_yEQ",
+      "description": "Traps pulled from lr_gd.ipynb (41 cells), the DEV.to walkthrough, and the lecture transcript.",
+      "questions": [
+        {
+          "id": "lr-1",
+          "source": "DEV.to Article",
+          "sourceDetail": "Part 1: The update, and the learning rate",
+          "timestamp": "14:07",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=847s",
+          "prompt": "Solving 4x = 12 starting at x = 0 with squared error (12 - 4x)², the derivative dL/dx is -96. What happens if you update x = x - dL/dx with NO learning rate?",
+          "code": "x = 0\ndL_dx = -96\nx = x - dL_dx  # no learning rate!",
+          "options": [
+            "x moves smoothly to 3.0 in one step",
+            "x jumps to +96, wildly overshooting the true answer 3",
+            "x stays stuck at 0",
+            "x becomes -96 and diverges negatively"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtracting -96 adds +96, launching x to 96 instead of 3. The learning rate (e.g. 0.01) scales the slope into a small, safe step toward the minimum."
+        },
+        {
+          "id": "lr-2",
+          "source": "Notebook · lr_gd.ipynb",
+          "sourceDetail": "Cell 19 — Unscaled multi-feature training",
+          "timestamp": "34:40",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=2080s",
+          "prompt": "After adding bedrooms alongside living_area (unscaled) and training with learning_rate = 1e-8 for 100 steps, the notebook prints w1 = 0.1734 and w2 = 0.0003. Why did w2 barely move?",
+          "code": "learning_rate = 1e-8\n# w1 (living_area) -> 0.1734\n# w2 (bedrooms)    -> 0.0003",
+          "options": [
+            "Bedrooms has zero correlation with house price",
+            "PyTorch only updates the first weight unless using matrix ops",
+            "Living area is ~1,000× larger, forcing lr = 1e-8 — too tiny for bedrooms (2–5)",
+            "The bias term absorbed the bedrooms weight"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because living_area ranges from 1,236 to 4,478 while bedrooms is only 2–5, a tiny lr = 1e-8 is needed to keep w1 from exploding. That starves w2 so bedrooms contributes almost nothing until features are z-score standardized."
+        },
+        {
+          "id": "lr-3",
+          "source": "Transcript & DEV.to",
+          "sourceDetail": "Live bug at 44:16 — test-time scaling",
+          "timestamp": "44:16",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=2656s",
+          "prompt": "After z-score scaling, the model learns w1 ≈ 82.48. You want to predict a 4,000 sq ft, 5-bedroom house. What happens if you run 4000 * w1 + 5 * w2 + b directly?",
+          "code": "w1 = tensor(82.4807)\npred = 4000 * w1 + 5 * w2 + b  # raw inputs!",
+          "options": [
+            "It accurately predicts ~695 because linear models are scale-invariant",
+            "It predicts an absurd number over 300,000 instead of ~645–714",
+            "PyTorch throws a RuntimeError for mismatched scales",
+            "It returns 0 because values outside [-3, 3] are clipped"
+          ],
+          "correctIndex": 1,
+          "explanation": "The learned weight w1 = 82.48 expects z-scored area (~2.5002), not raw 4,000! Multiplying 4,000 × 82.48 produces an absurd price — every unseen input must be scaled with the training mean and std."
+        },
+        {
+          "id": "lr-4",
+          "source": "DEV.to Article",
+          "sourceDetail": "Part 2: The fix — scale the features",
+          "timestamp": "39:13",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=2353s",
+          "prompt": "When predicting a single brand-new house at test time, which mean and standard deviation must you use in z = (x - mean) / std?",
+          "code": "living_area_new_scaled = (4000 - ___) / ___",
+          "options": [
+            "The new house's own mean and std",
+            "The training set's stored mean and std",
+            "Hardcoded mean = 0 and std = 1",
+            "The average of training and target price y"
+          ],
+          "correctIndex": 1,
+          "explanation": "The model's weights were trained in the coordinate system defined by the training mean and std. Using anything else shifts the feature scale (and a single house even has std = 0)."
+        },
+        {
+          "id": "lr-5",
+          "source": "Transcript",
+          "sourceDetail": "PyTorch tensor dtype trap at 46:24",
+          "timestamp": "46:24",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=2784s",
+          "prompt": "Why does writing w = torch.tensor([0, 0]) (lowercase t) break gradient descent with requires_grad = True?",
+          "code": "w = torch.tensor([0, 0])\nw.requires_grad = True  # fails!",
+          "options": [
+            "Lowercase torch.tensor only creates 1D arrays on GPU",
+            "It defaults to integer dtype (int64), which cannot require gradients",
+            "It freezes weights inside torch.no_grad()",
+            "It copies Python lists as pointers instead of contiguous memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Passing integers [0, 0] to lowercase torch.tensor creates an int64 tensor, and PyTorch only allows requires_grad on floating-point (or complex) dtypes. Use torch.Tensor([0, 0]) or dtype=torch.float32."
+        },
+        {
+          "id": "lr-6",
+          "source": "Notebook · lr_gd.ipynb",
+          "sourceDetail": "Cells 32–35 — Matrix multiply shapes",
+          "timestamp": "46:03",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=2763s",
+          "prompt": "In lr_gd.ipynb, X = torch.stack((living_area_scaled, bedrooms_scaled), dim=1) has shape (30, 2) and w = torch.Tensor([0, 0]) has shape (2,). What is (X @ w).shape?",
+          "code": "X.shape  # torch.Size([30, 2])\nw.shape  # torch.Size([2])\n(X @ w).shape  # ?",
+          "options": [
+            "torch.Size([30, 2])",
+            "torch.Size([30, 1])",
+            "torch.Size([30])",
+            "RuntimeError: mat1 and mat2 shapes cannot be multiplied"
+          ],
+          "correctIndex": 2,
+          "explanation": "Multiplying a 2D matrix (30, 2) by a 1D vector (2,) returns a 1D tensor of shape (30,) — matching y's shape (30,) cleanly with no accidental broadcasting."
+        },
+        {
+          "id": "lr-7",
+          "source": "Notebook · lr_gd.ipynb",
+          "sourceDetail": "Cells 18, 25, 36 — Reading the loss curve",
+          "timestamp": "58:10",
+          "watchUrl": "https://www.youtube.com/watch?v=D8Exwj1_yEQ&t=3490s",
+          "prompt": "With scaled features and lr = 0.01, MSE loss is 4059.7 after 100 steps (higher than 1483.6 unscaled), yet drops to 1329.7 after 10,000 steps. What is the real takeaway?",
+          "code": "scaled,   100 steps -> loss: 4059.7141\nscaled, 10000 steps -> loss: 1329.7212",
+          "options": [
+            "Z-score scaling hurts linear regression accuracy",
+            "From b = 1, 100 steps at lr = 0.01 simply hadn't finished converging yet",
+            "PyTorch autograd changes the loss formula after 1,000 iterations",
+            "Bedrooms caused overfitting after step 100"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because the mean house price is in the hundreds and b started at 1, b takes time to climb at lr = 0.01. Always inspect the full loss curve instead of stopping at 100 steps."
+        }
+      ]
+    },
+    {
+      "slug": "classification-neural-network-from-scratch",
+      "shortLabel": "Lecture 02",
+      "title": "Classification NN & Manual Backprop",
+      "playlistTitle": "ML & DL",
+      "youtubeId": "wRuelk58hdU",
+      "description": "Traps pulled from cls_structured.ipynb (55 cells), cls_raw.ipynb, the 2h 18m transcript, and the log-likelihood Short.",
+      "questions": [
+        {
+          "id": "cls-1",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cell 9 — Input normalization",
+          "timestamp": "28:15",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=1695s",
+          "prompt": "Before multiplying Xtr @ w.T + b on MNIST, why does the notebook run Xtr = Xtr / Xtr.max() (rescaling 0–255 to 0–1)?",
+          "code": "Xtr = Xtr / Xtr.max()  # [0, 255] -> [0, 1]",
+          "options": [
+            "PyTorch tensors cannot multiply numbers larger than 1",
+            "To keep raw dot-product logits smaller so exp() doesn't overflow to inf",
+            "To convert grayscale digits into binary black-and-white images",
+            "Because TorchVision labels are also normalized to [0, 1]"
+          ],
+          "correctIndex": 1,
+          "explanation": "Large pixel values (up to 255) summed across 784 inputs produce huge logits. Exponentiation amplifies those immediately into infinity / NaN unless inputs and logits are kept well-scaled."
+        },
+        {
+          "id": "cls-2",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cell 13 — Why exp() and not abs() or square()",
+          "timestamp": "25:00",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=1500s",
+          "prompt": "We want raw scores hx to become strictly positive before turning them into probabilities. Why use exp(hx) instead of abs(hx) or hx**2?",
+          "code": "hx_example = -11  # model thinks this class is VERY unlikely",
+          "options": [
+            "abs() and square() are not supported on CUDA tensors",
+            "abs(-11) = 11 and (-11)² = 121 falsely turn very unlikely scores into huge probabilities",
+            "exp() always guarantees output sums to 1 by itself",
+            "abs() and square() can output negative numbers"
+          ],
+          "correctIndex": 1,
+          "explanation": "A logit of -11 means 'almost certainly NOT this class'. abs() and square() flip it into a huge positive weight, whereas exp(-11) ≈ 0.000017 cleanly shrinks it near zero while keeping exp(positive) large."
+        },
+        {
+          "id": "cls-3",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cells 15–16 — keepdim broadcasting trap",
+          "timestamp": "25:00",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=1500s",
+          "prompt": "scores has shape (60000, 10). What breaks if you forget keepdim=True in probs = scores / scores.sum(dim=1)?",
+          "code": "scores.shape  # (60000, 10)\nscores.sum(dim=1).shape  # (60000,)\nprobs = scores / scores.sum(dim=1)",
+          "options": [
+            "Each row sums to 10 instead of 1",
+            "PyTorch silently averages across the entire batch",
+            "Shape mismatch error: broadcasting tries to align (60000, 10) with (1, 60000)",
+            "It only normalizes column 0"
+          ],
+          "correctIndex": 2,
+          "explanation": "Broadcasting aligns trailing dimensions from the right. Without keepdim=True, (60000,) cannot divide (60000, 10). With keepdim=True, shape is (60000, 1), dividing every row cleanly by its own sum."
+        },
+        {
+          "id": "cls-4",
+          "source": "Short · oYDZvkcFQik",
+          "sourceDetail": "Why log-likelihood instead of likelihood",
+          "timestamp": "39:46",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=2386s",
+          "prompt": "If a classifier predicts true-class probabilities around 0.4–0.9 for 60,000 independent MNIST images, why does raw likelihood (∏ pᵢ) fail in code?",
+          "code": "probs[range(60000), ytr].prod()  # -> tensor(0.)",
+          "options": [
+            "Multiplying probabilities overflows float64 to Infinity",
+            "Multiplying tens of thousands of numbers < 1 underflows straight to 0.0",
+            "PyTorch's .prod() only accepts integer tensors",
+            "Independent probabilities must be subtracted, not multiplied"
+          ],
+          "correctIndex": 1,
+          "explanation": "0.4 × 0.9 = 0.36 — every multiplication shrinks the product further until float64 literally rounds to 0.0. Taking log turns the product into a sum (∑ log pᵢ), which stays completely stable."
+        },
+        {
+          "id": "cls-5",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cells 18 & 30 — Update sign trap",
+          "timestamp": "1:13:34",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=4414s",
+          "prompt": "In the manual backprop section of cls_structured.ipynb, Lochan updates weights with PLUS: w += 0.01 * dw. Why '+' instead of the usual '-'?",
+          "code": "ll = probs[range(60000), ytr].log().mean()\n...\nw += 0.01 * dw\nb += 0.01 * db",
+          "options": [
+            "It's a typo — weights should always be subtracted",
+            "Because ll is positive log-likelihood which we MAXIMIZE toward 0 (gradient ascent), not NLL loss",
+            "Because dw is already negated inside torch.zeros_like",
+            "Only biases use subtraction in classification"
+          ],
+          "correctIndex": 1,
+          "explanation": "Great catch! Since log(p) ≤ 0, maximizing ll toward 0 requires moving WITH the gradient (+ lr * dw). Later, when switching to Negative Log-Likelihood (-ll), the goal becomes minimizing loss so it switches to (- lr * dw)."
+        },
+        {
+          "id": "cls-6",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cell 24 — Sparse gradient in dprobs",
+          "timestamp": "49:06",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=2946s",
+          "prompt": "Given ll = probs[range(N), ytr].log().mean(), what is dprobs (∂ll / ∂probs) for the 9 classes that are NOT the true class in a row?",
+          "code": "dprobs = torch.zeros_like(probs)  # shape (60000, 10)",
+          "options": [
+            "-1 / probs[i, c]",
+            "1 / N for every class equally",
+            "Exactly 0 — those entries never entered ll directly",
+            "Undefined (NaN)"
+          ],
+          "correctIndex": 2,
+          "explanation": "Indexing probs[range(N), ytr] only selects the single true class probability per example. The other 9 entries contribute zero directly to ll, so their local derivative dprobs is 0."
+        },
+        {
+          "id": "cls-7",
+          "source": "Notebook · cls_structured.ipynb",
+          "sourceDetail": "Cell 29 — Bias gradient shape",
+          "timestamp": "49:06",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=2946s",
+          "prompt": "hx = Xtr @ w.T + b broadcasts b of shape (10,) across 60,000 rows, producing dhx of shape (60000, 10). What is db?",
+          "code": "dhx.shape  # (60000, 10)\nb.shape    # (10,)\ndb = ???",
+          "options": [
+            "dhx.mean(dim=1)  # shape (60000,)",
+            "dhx.sum(dim=0)   # shape (10,)",
+            "dhx[0]           # shape (10,)",
+            "dhx.T @ Xtr      # shape (10, 784)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each of the 10 bias numbers was added to all 60,000 examples. By the multivariable chain rule, gradients across broadcasted copies sum together: dhx.sum(0), giving shape (10,) matching b."
+        },
+        {
+          "id": "cls-8",
+          "source": "Notebook & Transcript",
+          "sourceDetail": "Cell 40 / live crash at 1:46:22",
+          "timestamp": "1:46:22",
+          "watchUrl": "https://www.youtube.com/watch?v=wRuelk58hdU&t=6382s",
+          "prompt": "You try plt.imshow(w[0].view(28, 28)) to see what the model learned on CUDA, and PyTorch crashes with 'Can't call numpy() on Tensor that requires grad'. What is the complete fix?",
+          "code": "plt.imshow(w[0].view(28, 28), cmap='gray')  # CRASH!",
+          "options": [
+            "Call w.requires_grad = False inside the training loop",
+            "Use w[0].detach().cpu().view(28, 28) before plotting",
+            "Cast with w[0].int().view(28, 28)",
+            "Use plt.scatter instead of plt.imshow"
+          ],
+          "correctIndex": 1,
+          "explanation": "Matplotlib converts tensors to NumPy arrays internally. NumPy cannot track autograd history or live on a GPU, so you must .detach() from the graph and move it to .cpu()."
+        }
+      ]
+    },
+    {
+      "slug": "rag-zero-to-hero",
+      "shortLabel": "Lecture 03",
+      "title": "RAG: Zero to Hero (Naive → Modular)",
+      "playlistTitle": "just ai things",
+      "youtubeId": "aenpTk8blIs",
+      "description": "Traps pulled from rag.ipynb (32 cells) and the 1h 19m interview-prep transcript using the Spider-Man corpus.",
+      "questions": [
+        {
+          "id": "rag-1",
+          "source": "Notebook · rag.ipynb",
+          "sourceDetail": "Cells 1–3 — Whole document vs chunking",
+          "timestamp": "03:32",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=212s",
+          "prompt": "Why does rag.ipynb avoid pasting the entire amazing-spideey.txt document directly into every LLM prompt?",
+          "code": "document = open('/content/amazing-spideey.txt').read()\nprint('length:', len(document))  # 26226 chars",
+          "options": [
+            "LLMs cannot read plain .txt strings",
+            "It wastes tokens/cost, adds irrelevant noise, and risks exceeding context limits",
+            "FAISS deletes strings longer than 200 characters",
+            "TF-IDF only works on single-sentence inputs"
+          ],
+          "correctIndex": 1,
+          "explanation": "Passing the whole corpus wastes tokens on irrelevant text and lowers answer focus. Chunking + retrieval sends only the top-K relevant passages alongside the question."
+        },
+        {
+          "id": "rag-2",
+          "source": "Notebook · rag.ipynb",
+          "sourceDetail": "Cell 10 — FAISS dtype trap",
+          "timestamp": "11:09",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=669s",
+          "prompt": "Why does rag.ipynb convert Scikit-learn TF-IDF output with .toarray().astype('float32') before giving it to FAISS?",
+          "code": "query_vector = vectorizer.transform(query).toarray().astype('float32')",
+          "options": [
+            "float32 produces more accurate cosine similarity than float64",
+            "Scikit-learn outputs sparse float64 matrices, while FAISS requires dense float32 arrays",
+            "Groq LLM APIs require float32 embeddings in the JSON prompt",
+            "It removes stop words automatically"
+          ],
+          "correctIndex": 1,
+          "explanation": "TfidfVectorizer returns a sparse CSR matrix in float64. FAISS CPU indexes expect dense C-contiguous float32 NumPy arrays — omitting either call raises a type/shape error."
+        },
+        {
+          "id": "rag-3",
+          "source": "Notebook · rag.ipynb",
+          "sourceDetail": "Cells 8–9 — Cosine similarity via IndexFlatIP",
+          "timestamp": "11:09",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=669s",
+          "prompt": "In rag.ipynb, faiss.IndexFlatIP computes inner (dot) product. Why must you call faiss.normalize_L2(vectors) before adding and searching?",
+          "code": "faiss.normalize_L2(vectors)\nindex = faiss.IndexFlatIP(vectors.shape[1])\nindex.add(vectors)",
+          "options": [
+            "Without L2 normalization, inner product rewards longer/higher-magnitude vectors instead of exact cosine similarity",
+            "IndexFlatIP throws an error if any number is negative",
+            "normalize_L2 reduces the vocabulary dimension from 542 to 3",
+            "It sorts the chunks alphabetically inside FAISS"
+          ],
+          "correctIndex": 0,
+          "explanation": "Cosine similarity is (a · b) / (||a|| ||b||). When both document and query vectors are L2-normalized to unit length (||v|| = 1), plain inner product equals exact cosine similarity."
+        },
+        {
+          "id": "rag-4",
+          "source": "Notebook · rag.ipynb",
+          "sourceDetail": "Cell 10 — transform vs fit_transform",
+          "timestamp": "14:17",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=857s",
+          "prompt": "For a user query at search time, why MUST you call vectorizer.transform(query) instead of vectorizer.fit_transform(query)?",
+          "code": "# Document index dimension: (13, 542)\nquery_vector = vectorizer.transform(query)",
+          "options": [
+            "fit_transform is slower because it queries Groq",
+            "fit_transform builds a brand-new vocabulary from only the query, breaking the 542-column FAISS dimension match",
+            "transform returns probabilities while fit_transform returns raw strings",
+            "fit_transform deletes previously indexed documents"
+          ],
+          "correctIndex": 1,
+          "explanation": "The index was built in a fixed 542-term vocabulary space. Calling fit_transform on a 4-word query shrinks the vector to 4 columns with completely different term positions, crashing index.search()."
+        },
+        {
+          "id": "rag-5",
+          "source": "Transcript",
+          "sourceDetail": "Live bug at 1:11:53 — RRF dictionary sorting",
+          "timestamp": "1:11:53",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=4313s",
+          "prompt": "Sorting the RRF dictionary with sorted(scores, key=lambda x: x.get(key), reverse=True) crashed with AttributeError: 'str' object has no attribute 'get'. Why?",
+          "code": "scores = {'chunk_a': 0.032, 'chunk_b': 0.029}\nsorted(scores, key=lambda x: x.get(...), reverse=True)  # CRASH!",
+          "options": [
+            "Python dicts cannot be passed to sorted()",
+            "Iterating over a dict passes each STRING KEY as x, so use key=lambda x: scores[x]",
+            "reverse=True only works on lists of integers",
+            "RRF scores must be converted to tuples before calling float()"
+          ],
+          "correctIndex": 1,
+          "explanation": "sorted(scores) iterates over keys ('chunk_a', 'chunk_b'), not the dict itself. Look up the numeric value via key=lambda x: scores[x] (or sort scores.items() by item[1])."
+        },
+        {
+          "id": "rag-6",
+          "source": "Notebook · rag.ipynb",
+          "sourceDetail": "Cells 25–26 — Modular RAG routing",
+          "timestamp": "58:14",
+          "watchUrl": "https://www.youtube.com/watch?v=aenpTk8blIs&t=3494s",
+          "prompt": "In ModularRAG, routing('what happened to spiderman yesterday') returns 'DOC' instead of 'CHAT'. What is the purpose of this routing step?",
+          "code": "def routing(query):\n    # returns 'CHAT' if LLM can answer alone, else 'DOC'",
+          "options": [
+            "To skip calling the LLM completely when 'DOC' is returned",
+            "To avoid unnecessary retrieval for general chit-chat while forcing document lookup when external/specific facts are needed",
+            "To rewrite the query into 3 languages",
+            "To lower the FAISS vector dimension dynamically"
+          ],
+          "correctIndex": 1,
+          "explanation": "Not every user message needs vector search. Intent routing saves latency/noise on generic chat prompts and triggers the full retrieval pipeline when facts must come from the document corpus."
+        }
+      ]
+    }
+  ]
+}

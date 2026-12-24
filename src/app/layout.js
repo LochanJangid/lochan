@@ -1,68 +1,37 @@
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lochan.vercel.app";
+import { ProgressProvider } from "../components/ProgressProvider";
+import LevelWidget from "../components/LevelWidget";
+import { SITE_URL } from "../lib/siteConfig";
 
 export const metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Lochan Jangid | Machine Learning Engineer & AI Educator",
+  metadataBase: new URL(SITE_URL),
+  title: "Lochan Jangid — First-Principles ML & Deep Learning",
   description:
-    "Machine Learning Engineer at REGEx Software Services and YouTuber (@lochanjangidcoder) teaching AI deeply from scratch. Explore production ML systems, RAG from first principles, and interactive neural labs.",
+    "Structured, free machine learning and deep learning playlists taught from scratch—with manual derivations, runnable Colab notebooks, interactive browser labs, and primary research papers.",
   openGraph: {
-    title: "Lochan Jangid | Machine Learning Engineer & AI Educator",
+    title: "Lochan Jangid — First-Principles ML & Deep Learning",
     description:
-      "Machine Learning Engineer at REGEx Software Services and YouTuber (@lochanjangidcoder) teaching AI deeply from scratch.",
-    url: siteUrl,
-    siteName: "Lochan Jangid Portfolio",
-    locale: "en_US",
+      "Master machine learning from the math up. Free playlists on ML & DL and AI engineering, with runnable notebooks and interactive labs.",
+    url: SITE_URL,
+    siteName: "Lochan Jangid",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lochan Jangid | Machine Learning Engineer & AI Educator",
+    title: "Lochan Jangid — First-Principles ML & Deep Learning",
     description:
-      "Machine Learning Engineer at REGEx Software Services and creator teaching AI deeply from scratch.",
-  },
-  alternates: {
-    canonical: "/",
+      "Master machine learning from the math up. Free playlists on ML & DL and AI engineering, with runnable notebooks and interactive labs.",
   },
 };
 
-const themeScript = `
-(function() {
-  try {
-    var saved = localStorage.getItem('theme');
-    var prefDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefDark)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="relative min-h-screen antialiased">
-        {/* Soft dot grid background and blurred color blobs */}
-        <div className="dot-grid-bg" aria-hidden="true" />
-        <div className="blob-periwinkle" aria-hidden="true" />
-        <div className="blob-aqua" aria-hidden="true" />
-
-        {/* Global Navigation */}
-        <Navbar />
-
-        {/* Page Content */}
-        <div className="relative z-10">{children}</div>
-
-        {/* Global Footer */}
-        <Footer />
+    <html lang="en">
+      <body className="bg-white text-[#0f172a] antialiased">
+        <ProgressProvider>
+          <LevelWidget />
+          {children}
+        </ProgressProvider>
       </body>
     </html>
   );

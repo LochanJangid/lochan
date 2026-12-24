@@ -1,0 +1,83 @@
+{
+  "playlists": [
+    {
+      "slug": "ml-and-dl",
+      "playlistId": "PLTCzLOKzp9Lc",
+      "title": "ML & DL",
+      "eyebrow": "Core Track · Playlist 01",
+      "level": "Beginner → Intermediate",
+      "summary": "Deep, first-principles lectures on Machine Learning and Deep Learning. Go from solving 4x = 12 by hand to manual backpropagation, weight visualization, and multi-layer perceptrons in PyTorch.",
+      "youtubeDescription": "here i will attach the machine learning and deep learning deep lectures.",
+      "youtubeUrl": "https://www.youtube.com/playlist?list=PLTCzLOKzp9Lc",
+      "videoIds": ["D8Exwj1_yEQ", "wRuelk58hdU"],
+      "labHref": "/lab#lecture-01",
+      "labCount": 5,
+      "outcomes": [
+        "Derive gradients and the chain rule manually before using autograd",
+        "Diagnose unscaled features, Softmax overflow, and probability underflow",
+        "Implement a complete backward pass and MLP from PyTorch tensors",
+        "Visualize learned weights and evaluate generalization on MNIST"
+      ],
+      "upcoming": [
+        {
+          "title": "Transformers From Scratch",
+          "track": "ML & DL",
+          "note": "Self-attention, causal masking, positional embeddings, and GPT-style training."
+        },
+        {
+          "title": "Convolutional Neural Networks (CNNs)",
+          "track": "ML & DL",
+          "note": "Spatial filters, pooling, receptive fields, and visual feature hierarchies."
+        },
+        {
+          "title": "Classical Machine Learning",
+          "track": "ML & DL",
+          "note": "Logistic regression, decision trees, boosting, and bias-variance tradeoffs."
+        }
+      ]
+    },
+    {
+      "slug": "just-ai-things",
+      "playlistId": "PLQOQdOsO4B5M",
+      "title": "just ai things",
+      "eyebrow": "Applied AI Track · Playlist 02",
+      "level": "Intermediate",
+      "summary": "Hands-on AI engineering lectures built without heavy wrapper frameworks. Understand every retrieval, chunking, reranking, and fusion step powering modern LLM systems.",
+      "youtubeDescription": "i will attach lectures here for ai things",
+      "youtubeUrl": "https://www.youtube.com/playlist?list=PLQOQdOsO4B5M",
+      "videoIds": ["aenpTk8blIs"],
+      "labHref": "/lab#lecture-03",
+      "labCount": 2,
+      "outcomes": [
+        "Build Naive, Advanced, and Modular RAG in raw Python",
+        "Spot and fix chunk boundary truncation with overlap strategies",
+        "Index and retrieve vectors with TF-IDF normalization and FAISS",
+        "Combine parallel rewritten queries with Reciprocal Rank Fusion (RRF)"
+      ],
+      "upcoming": []
+    }
+  ],
+  "comingNext": [
+    {
+      "slug": "transformers-from-scratch",
+      "title": "Transformers From Scratch",
+      "playlistSlug": "ml-and-dl",
+      "playlistTitle": "ML & DL",
+      "summary": "Attention, causal masking, residual streams, and building a clean decoder transformer line by line in PyTorch."
+    },
+    {
+      "slug": "cnns-from-scratch",
+      "title": "Convolutional Neural Networks",
+      "playlistSlug": "ml-and-dl",
+      "playlistTitle": "ML & DL",
+      "summary": "Convolutions, stride, padding, pooling, and training vision models on real image data without black boxes."
+    },
+    {
+      "slug": "classical-ml",
+      "title": "Classical Machine Learning",
+      "playlistSlug": "ml-and-dl",
+      "playlistTitle": "ML & DL",
+      "summary": "Interpretable baselines, classification boundaries, trees, boosting, and proper evaluation workflows."
+    }
+  ]
+}

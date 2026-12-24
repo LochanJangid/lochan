@@ -1,92 +1,116 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import PixelDigit from "./PixelDigit";
-import { burstConfetti } from "../utils/confetti";
+import meImg from "../../assets/me.png";
 
-export default function HeroSection() {
-  const handlePrimaryClick = (e) => {
-    burstConfetti(e, ["🚀", "📺", "✨", "⚡"]);
-  };
+const STATS = [
+  { value: "2", label: "Structured Playlists" },
+  { value: "3", label: "Full-Length Lectures" },
+  { value: "4h 42m", label: "Free Runtime" },
+  { value: "61", label: "Indexed Chapters" },
+  { value: "4", label: "Colab Notebooks" },
+  { value: "7", label: "Interactive Labs" },
+];
 
-  const handleSecondaryClick = (e) => {
-    burstConfetti(e, ["🧪", "💡", "🔬", "🤖"]);
-  };
-
+export default function HeroSection({ profile }) {
   return (
-    <section className="relative mx-auto mt-6 sm:mt-12 max-w-6xl px-4 sm:px-6">
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-        {/* Left Column: Greeting, Headline, Bio, Action Buttons */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Handwritten greeting in Caveat */}
-          <div className="inline-flex items-center gap-2 font-handwriting text-2xl sm:text-3xl text-[var(--pink)] font-bold tracking-wide -rotate-1 mb-2">
-            <span>Hey there! Welcome to my lab notebook</span>
-            <span className="text-xl">✍️</span>
+    <section
+      id="top"
+      className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white"
+    >
+      <div className="mx-auto max-w-6xl px-6 pb-12 pt-14 md:pb-16 md:pt-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem]">
+              Master Neural Networks{" "}
+              <span className="text-rose-600">From Scratch.</span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Deep, unhurried lectures covering classical ML, under-the-hood
+              math, neural networks, and AI from scratch.
+            </p>
+            <p className="mt-3 max-w-xl border-l-2 border-rose-500 pl-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              This is not a tutorial-hell channel, and I don&apos;t teach for
+              hiring or landing jobs. It exists for one reason: to explain
+              machine learning and deep learning. That&apos;s it.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#playlists"
+                prefetch={true}
+                className="btn-primary inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+              >
+                <span>Explore Playlists</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+
+              <Link
+                href="/lab"
+                className="ink-button inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:border-slate-900"
+              >
+                <span>Open Interactive Lab</span>
+              </Link>
+
+              <Link
+                href="/recruiters"
+                className="ink-button inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+              >
+                <span>See me</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
+              <span>✓ PyTorch &amp; NumPy from scratch</span>
+              <span>✓ Primary papers cited</span>
+              <span>✓ Real debugging kept on screen</span>
+            </div>
           </div>
 
-          {/* Big Headline with highlighted phrase */}
-          <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[var(--ink)] leading-[1.08]">
-            Engineering &amp; teaching{" "}
-            <span className="relative inline-block mt-1">
-              <span className="relative z-10 rounded-xl border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-0.5 text-[#1b1840] shadow-[3px_3px_0_var(--shadow)]">
-                ML from scratch
-              </span>
-            </span>
-          </h1>
-
-          {/* Short lead from real bio */}
-          <p className="mt-5 max-w-xl font-sans text-base sm:text-lg text-[var(--mute)] leading-relaxed">
-            I&apos;m <strong className="text-[var(--ink)]">Lochan Jangid</strong>, an AI/ML Engineer
-            at REGEx Software Services and creator at{" "}
-            <strong className="text-[var(--ink)]">@lochanjangidcoder</strong>.
-            I design <span className="marker-highlight">vector pipelines</span>, train{" "}
-            <span className="marker-highlight">transformer models</span>, and teach{" "}
-            <span className="marker-highlight">production AI</span> down to the tensor math.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="https://www.youtube.com/channel/UCGrWSahWPHDWpfgH48DYuUQ?sub_confirmation=1"
-              target="_blank"
-              rel="noreferrer"
-              onClick={handlePrimaryClick}
-              className="btn-pill bg-[#ff0000] text-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-black shadow-[3px_3px_0_var(--shadow)] hover:bg-[#cc0000] inline-flex items-center gap-2"
-            >
-              <span className="text-lg leading-none">▶</span>
-              <span>Subscribe</span>
-            </a>
-
-            <a
-              href="https://www.youtube.com/channel/UCGrWSahWPHDWpfgH48DYuUQ"
-              target="_blank"
-              rel="noreferrer"
-              onClick={handlePrimaryClick}
-              className="btn-pill btn-primary px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base"
-            >
-              Watch channel ↗
-            </a>
-
-            <Link
-              href="#projects"
-              onClick={handleSecondaryClick}
-              className="btn-pill btn-secondary px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base"
-            >
-              See projects ↓
-            </Link>
-          </div>
-
-          {/* Quick status badge */}
-          <div className="mt-6 flex items-center gap-3 font-mono text-xs text-[var(--mute)]">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-[var(--aqua)] ring-4 ring-[var(--aqua)]/30 animate-pulse" />
-            <span>Currently engineering RAG &amp; Deep Vision in Jaipur, India</span>
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <figure className="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60">
+              <div className="bg-[#fdfcf7]">
+                <Image
+                  src={meImg}
+                  alt="Lochan Jangid, Machine Learning Engineer and Educator"
+                  priority
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 border-t border-slate-200 px-5 py-4">
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    {profile.name}
+                  </p>
+                  <p className="text-xs text-slate-600">AI/ML Engineer &amp; Educator</p>
+                </div>
+                <a
+                  href={profile.youtube.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-rose-50 hover:text-rose-600"
+                >
+                  YouTube ↗
+                </a>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        {/* Right Column: Interactive Pixel-Digit Card */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <PixelDigit />
-        </div>
+        {/* Clean institutional metrics bar */}
+        <dl className="mt-14 grid grid-cols-2 gap-6 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm sm:grid-cols-3 lg:grid-cols-6">
+          {STATS.map((stat) => (
+            <div key={stat.label}>
+              <dt className="text-[11px] font-medium text-slate-500">
+                {stat.label}
+              </dt>
+              <dd className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

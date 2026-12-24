@@ -1,72 +1,59 @@
-"use client";
-
 import Link from "next/link";
-import PixelDigit from "../components/PixelDigit";
-import { burstConfetti } from "../utils/confetti";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import { getProfile } from "../lib/profiles";
+
+export const metadata = {
+  title: "404 — Page Not Found | Lochan Jangid",
+  description: "The page you are looking for could not be found.",
+};
 
 export default function NotFound() {
-  const handleHomeClick = (e) => {
-    burstConfetti(e, ["🚀", "✨", "🏠", "⚡", "🧪"]);
-  };
+  const profile = getProfile();
 
   return (
-    <main className="relative mx-auto flex min-h-[75vh] max-w-4xl flex-col items-center justify-center px-4 py-16 text-center">
-      {/* Handwritten subtitle */}
-      <div className="inline-flex items-center gap-2 font-handwriting text-2xl sm:text-3xl font-bold text-[var(--pink)] -rotate-2 mb-4">
-        <span>Oops! Latent vector out of bounds</span>
-        <span className="text-xl">🧪</span>
-      </div>
+    <div className="flex min-h-screen flex-col bg-white text-slate-900">
+      <SiteHeader />
 
-      {/* 404 Pixel Digit Display */}
-      <div className="my-6 flex items-center justify-center gap-3 sm:gap-6">
-        <PixelDigit
-          initialDigit={4}
-          sequence={[4]}
-          autoCycle={false}
-          showStickers={false}
-          label="Class: 4"
-          className="scale-90 sm:scale-100"
-        />
-        <PixelDigit
-          initialDigit={0}
-          sequence={[0]}
-          autoCycle={false}
-          showStickers={false}
-          label="Class: 0"
-          className="scale-90 sm:scale-100"
-        />
-        <PixelDigit
-          initialDigit={4}
-          sequence={[4]}
-          autoCycle={false}
-          showStickers={false}
-          label="Class: 4"
-          className="scale-90 sm:scale-100"
-        />
-      </div>
+      <main className="flex flex-1 items-center justify-center px-6 py-20">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-rose-600">
+            Error 404
+          </p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            Gradient vanished here.
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-slate-600">
+            The page, playlist, or verification record you requested does not
+            exist. Jump back to the curriculum or test your intuition in the
+            interactive lab.
+          </p>
 
-      {/* Section rainbow bar */}
-      <div className="rainbow-bar my-6" aria-hidden="true" />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/"
+              className="btn-primary inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+            >
+              <span>Back to Home</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/lab"
+              className="ink-button inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:border-slate-900"
+            >
+              Interactive Lab
+            </Link>
+            <Link
+              href="/concept-check"
+              className="ink-button inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:border-slate-900"
+            >
+              Assessment Center
+            </Link>
+          </div>
+        </div>
+      </main>
 
-      {/* Headline & description */}
-      <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-[var(--ink)] tracking-tight">
-        404 — Page Not Found in the Lab
-      </h1>
-      <p className="mt-4 max-w-lg font-sans text-base sm:text-lg text-[var(--mute)] leading-relaxed">
-        The experiment, notebook, or model checkpoint you are looking for does not exist in this branch. Let&apos;s get you back to the main lab shelf!
-      </p>
-
-      {/* Return button */}
-      <div className="mt-8">
-        <Link
-          href="/"
-          onClick={handleHomeClick}
-          className="btn-pill inline-flex items-center gap-2 bg-[var(--sun)] px-6 py-3 font-sans text-base font-extrabold text-[#1b1840]"
-        >
-          <span>← Back to Lab Shelf</span>
-          <span>🏠</span>
-        </Link>
-      </div>
-    </main>
+      <SiteFooter profile={profile} />
+    </div>
   );
 }

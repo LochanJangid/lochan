@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "nanocalc-gpt",
+    "title": "nanoCalc-GPT",
+    "category": "From Scratch",
+    "language": "PyTorch / Jupyter",
+    "summary": "A decoder transformer built to do arithmetic. Learned why left-to-right tokens fail when carries propagate right-to-left—reversing targets unlocks it.",
+    "highlight": "Reversed targets",
+    "tech": ["PyTorch", "Causal Attention", "Decoder Transformer"],
+    "repoUrl": "https://github.com/LochanJangid/nanocalc-gpt",
+    "liveUrl": null
+  },
+  {
+    "slug": "nano-gpt",
+    "title": "nano-gpt",
+    "category": "From Scratch",
+    "language": "Python",
+    "summary": "Minimal transformer implementation written from scratch to understand attention heads, residual paths, and token generation without black boxes.",
+    "highlight": "From scratch",
+    "tech": ["Python", "PyTorch", "Transformers"],
+    "repoUrl": "https://github.com/LochanJangid/nano-gpt",
+    "liveUrl": null
+  },
+  {
+    "slug": "lochan-eda",
+    "title": "lochan-eda",
+    "category": "Tools",
+    "language": "Python",
+    "summary": "A reusable Python package that automates exploratory data analysis and preprocessing workflows while keeping train/test leakage out.",
+    "highlight": "Python package",
+    "tech": ["Python", "Pandas", "Preprocessing"],
+    "repoUrl": "https://github.com/LochanJangid/lochan-eda",
+    "liveUrl": null
+  },
+  {
+    "slug": "weblens-ai",
+    "title": "WebLens-AI",
+    "category": "AI Systems",
+    "language": "TypeScript",
+    "summary": "AI website intelligence and screenshot-driven visual improvement studio built to critique interfaces with concrete, actionable feedback.",
+    "highlight": "Live app",
+    "tech": ["TypeScript", "Next.js", "Multimodal AI"],
+    "repoUrl": "https://github.com/LochanJangid/WebLens-AI",
+    "liveUrl": "https://weblensai.vercel.app/"
+  },
+  {
+    "slug": "zero-sql",
+    "title": "ZeroSQL",
+    "category": "Tools",
+    "language": "TypeScript",
+    "summary": "Natural-language SQL workspace where an LLM writes queries grounded in database schema context—starting local with SQLite.",
+    "highlight": "Schema RAG",
+    "tech": ["TypeScript", "SQLite", "FastAPI", "RAG"],
+    "repoUrl": "https://github.com/LochanJangid/zero_sql",
+    "liveUrl": "https://zero-sql.vercel.app"
+  },
+  {
+    "slug": "sanjeevni-clinic",
+    "title": "Sanjeevni Clinic",
+    "category": "AI Systems",
+    "language": "TypeScript",
+    "summary": "Unified clinical operating system and healthcare ERP bringing scheduling, records, and workflows into one calm interface.",
+    "highlight": "Live app",
+    "tech": ["TypeScript", "Next.js", "ERP"],
+    "repoUrl": "https://github.com/LochanJangid/sanjeevni-clinic",
+    "liveUrl": "https://sanjeevni-clinic.vercel.app"
+  },
+  {
+    "slug": "mnist-playground",
+    "title": "MNIST Digit Playground",
+    "category": "From Scratch",
+    "language": "Jupyter / FastAPI",
+    "summary": "Handwritten digit recognition neural network paired with a FastAPI inference service—turning 784 pixels into predictions you can draw.",
+    "highlight": "784 → 10",
+    "tech": ["PyTorch", "FastAPI", "Canvas"],
+    "repoUrl": "https://github.com/LochanJangid/MNIST",
+    "liveUrl": null
+  },
+  {
+    "slug": "bank-marketing",
+    "title": "Bank Marketing ML",
+    "category": "AI Systems",
+    "language": "Jupyter / Python",
+    "summary": "End-to-end classification system turning customer and campaign records into a deployed prediction service.",
+    "highlight": "End-to-end ML",
+    "tech": ["Scikit-Learn", "FastAPI", "Classification"],
+    "repoUrl": "https://github.com/LochanJangid/bank-marketing",
+    "liveUrl": "https://bank-marketing-alpha.vercel.app"
+  }
+]

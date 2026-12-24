@@ -1,22 +1,34 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["three"],
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  swcMinify: true,
+  compress: true,
+  poweredByHeader: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "img.youtube.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "i.ytimg.com",
-        pathname: "/**",
-      },
-    ],
+    unoptimized: true,
   },
-  experimental: {
-    esmExternals: "loose",
+  webpack: (config, { dev }) => {
+    if (dev) {
+      const existingIgnored = Array.isArray(config.watchOptions?.ignored)
+        ? config.watchOptions.ignored
+        : [];
+      config.watchOptions = {
+        ...config.watchOptions,
+        poll: 1000,
+        aggregateTimeout: 300,
+        ignored: Array.from(
+          new Set([
+            ...existingIgnored,
+            "**/.git/**",
+            "**/.next/**",
+            "**/.next-verify/**",
+            "**/node_modules/**",
+            "**/data/**",
+          ])
+        ),
+      };
+    }
+    return config;
   },
 };
 
