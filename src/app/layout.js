@@ -5,6 +5,9 @@ import { SITE_URL } from "../lib/siteConfig";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "LNqL4J9FnqznNvyiS8GLxxdd6t5axBKdoBA1_vHTfbs",
+  },
   title: "Lochan Jangid — First-Principles ML & Deep Learning",
   description:
     "Structured, free machine learning and deep learning playlists taught from scratch—with manual derivations, runnable Colab notebooks, interactive browser labs, and primary research papers.",
