@@ -854,8 +854,7 @@ export default function LearnerProfileClient() {
   const handle = makeHandle(activeName, user?.email || email);
 
   const sharePhotoUrl =
-    progress.profile?.avatarUrl ||
-    (!photoDataUrl ? user?.photoURL || "" : "");
+    progress.profile?.avatarUrl || user?.photoURL || "";
 
   const shareUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
@@ -919,6 +918,17 @@ export default function LearnerProfileClient() {
         });
         if (!res.ok) return;
         const data = await res.json();
+        const isEphemeral =
+          data?.storage === "local" &&
+          typeof window !== "undefined" &&
+          !window.location.hostname.includes("localhost") &&
+          !window.location.hostname.includes("127.0.0.1");
+        if (isEphemeral) {
+          if (progress.profile?.avatarUrl) {
+            await updateLearnerProfile({ avatarUrl: "" });
+          }
+          return;
+        }
         if (!cancelled && data?.avatarUrl && data.avatarUrl !== progress.profile?.avatarUrl) {
           await updateLearnerProfile({ avatarUrl: data.avatarUrl });
         }
@@ -1108,7 +1118,12 @@ export default function LearnerProfileClient() {
           });
           if (res.ok) {
             const json = await res.json();
-            uploadedAvatarUrl = json?.avatarUrl || "";
+            const isEphemeral =
+              json?.storage === "local" &&
+              typeof window !== "undefined" &&
+              !window.location.hostname.includes("localhost") &&
+              !window.location.hostname.includes("127.0.0.1");
+            uploadedAvatarUrl = isEphemeral ? "" : json?.avatarUrl || "";
           }
         } catch {
           // fall back to background sync effect
